@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Synchronous bootstrap percolation · Hafsteinn Einarsson</title><meta name="description" content="A few cells in a random network switch on. Does it stop there, or does everything follow?"><link rel="canonical" href="https://hafst1.is/lab/percolation/"><link rel="alternate" hreflang="en" href="https://hafst1.is/lab/percolation/"><link rel="alternate" hreflang="is" href="https://hafst1.is/is/lab/percolation/"><link rel="alternate" hreflang="x-default" href="https://hafst1.is/lab/percolation/"><!-- OpenGraph --><meta property="og:type" content="website"><meta property="og:site_name" content="Hafsteinn Einarsson"><meta property="og:title" content="Synchronous bootstrap percolation · Hafsteinn Einarsson"><meta property="og:description" content="A few cells in a random network switch on. Does it stop there, or does everything follow?"><meta property="og:url" content="https://hafst1.is/lab/percolation/"><meta property="og:image" content="https://hafst1.is/og/default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="is_IS"><!-- Twitter --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@hafsteinn"><meta name="twitter:title" content="Synchronous bootstrap percolation · Hafsteinn Einarsson"><meta name="twitter:description" content="A few cells in a random network switch on. Does it stop there, or does everything follow?"><meta name="twitter:image" content="https://hafst1.is/og/default.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="preload" as="font" type="font/woff2" href="/_astro/newsreader-latin-wght-normal.CCVVNp6i.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/_astro/ibm-plex-mono-latin-400-normal.DMJ8VG8y.woff2" crossorigin><link rel="apple-touch-icon" href="/apple-touch-icon-precomposed.png"><link rel="alternate" type="application/rss+xml" title="RSS" href="/atom.xml"><script>
+      // No-FOUC theme init: must run before paint.
+      // Mirror the ids in src/styles/global.css and ThemeToggle.astro.
+      (() => {
+        // Signals to CSS that JS is running (gates scroll-reveal styling).
+        document.documentElement.classList.add('js');
+        const VALID = new Set(['light', 'dark']);
+        // Dark-leaning names from the retired 35-theme set (and the
+        // retired "reader" theme, which was light): returning visitors keep
+        // a theme of the same polarity instead of snapping to light.
+        const DARKISH = new Set([
+          'business', 'forest', 'aqua', 'coffee', 'luxury', 'black',
+          'dim', 'night', 'sunset', 'synthwave', 'halloween', 'dracula',
+          'abyss', 'mono'
+        ]);
+        let saved = localStorage.getItem('theme');
+        if (saved && !VALID.has(saved)) {
+          saved = DARKISH.has(saved) ? 'dark' : 'light';
+          localStorage.setItem('theme', saved);
+        }
+        const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved ?? (sysDark ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout._sqy5qdM.css"><style>.sim-grid[data-astro-cid-nstirem7]{gap:1.5rem 2.5rem;display:grid}@media (width>=1024px){.sim-grid[data-astro-cid-nstirem7]{grid-template-columns:minmax(0,1fr) 17.5rem}}.sim-try[data-astro-cid-nstirem7] ol{counter-reset:try;gap:1rem;list-style:none;display:grid}.sim-try[data-astro-cid-nstirem7] li{counter-increment:try;grid-template-columns:1.75rem minmax(0,1fr);display:grid}.sim-try[data-astro-cid-nstirem7] li:before{content:counter(try);font-family:var(--font-mono);color:var(--color-accent-primary);font-size:.8125rem;line-height:1.75rem}.sim-try[data-astro-cid-nstirem7] li>div{min-width:0}[data-sim] canvas{width:100%;display:block}.sim-panel{border:1px solid var(--color-rule)}.sim-panel+.sim-panel{border-top:0}.sim-status{min-height:3.2em;font-family:var(--font-prose);color:var(--color-ink);font-size:1.0625rem;line-height:1.5}.sim-buttons{flex-wrap:wrap;gap:.5rem;display:flex}.sim-buttons .btn-editorial{cursor:pointer;padding:.6875rem .875rem}.sim-buttons .btn-editorial:disabled{opacity:.4;cursor:default}.btn-editorial[aria-pressed=true]{background:var(--color-ink);border-color:var(--color-ink);color:var(--color-bg)}.sim-key{font-family:var(--font-mono);color:var(--color-ink-muted);flex-wrap:wrap;gap:.375rem 1.25rem;font-size:.75rem;display:flex}.sim-key>*{align-items:center;gap:.5rem;display:inline-flex}.sim-key svg{flex:none}.sim-choice{flex-wrap:wrap;display:flex}.sim-choice label{cursor:pointer;margin:0 -1px -1px 0;position:relative}.sim-choice input{opacity:0;cursor:pointer;position:absolute;inset:0}.sim-choice span{border:1px solid color-mix(in oklch, var(--color-ink) 28%, var(--color-bg));font-family:var(--font-mono);padding:.5625rem .75rem;font-size:.75rem;line-height:1.2;display:block}.sim-choice input:checked+span{background:var(--color-ink);color:var(--color-bg)}.sim-choice input:focus-visible+span{outline:2px solid var(--color-accent-primary);outline-offset:2px;z-index:1;position:relative}html:not(.js) .sim-grid,html:not(.js) [data-sim] figure{display:none}.sim-slider[data-astro-cid-ltxssqrk]{gap:.125rem;display:grid}.sim-slider[data-astro-cid-ltxssqrk] input[data-astro-cid-ltxssqrk]{width:100%;height:1.75rem;accent-color:var(--color-accent-primary);cursor:pointer;margin:0}.sim-slider[data-astro-cid-ltxssqrk] output[data-astro-cid-ltxssqrk]{font-variant-numeric:tabular-nums}
+</style></head> <body class="bg-bg text-ink"> <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:bg-bg-elev focus:p-2 focus:border focus:border-accent-primary">Skip to content</a> <header data-site-header class="sticky top-0 z-20 bg-bg/85 backdrop-blur-md border-b border-rule" data-astro-cid-wpvy4v7s> <nav class="max-w-page mx-auto px-6 h-15 flex items-center justify-between gap-3" data-astro-cid-wpvy4v7s> <!-- The wordmark is set in the display serif at its plain weight; in a
+         paper design the name doesn't need bolding to read as the masthead. --><a href="/" class="font-display text-[1.0625rem] text-ink shrink-0" data-astro-cid-wpvy4v7s>Hafsteinn Einarsson</a> <!-- Mono caps are appreciably wider than the sans they replaced, so the
+         row is tuned to survive its tightest moment: 768px, where the
+         desktop nav first appears and the theme switcher is still present.
+         Type steps up and the CV button joins only once there is room. --> <ul class="hidden md:flex items-center gap-[clamp(0.75rem,1.5vw,1.625rem)] font-mono text-[0.71875rem] lg:text-[0.78125rem] uppercase tracking-[0.03em] lg:tracking-[0.04em]" data-astro-cid-wpvy4v7s> <li data-astro-cid-wpvy4v7s> <a href="/research/" class="transition-colors pb-1 text-ink-muted hover:text-ink" data-astro-cid-wpvy4v7s>Research</a>   </li><li data-astro-cid-wpvy4v7s> <a href="/publications/" class="transition-colors pb-1 text-ink-muted hover:text-ink" data-astro-cid-wpvy4v7s>Publications</a>   </li><li data-astro-cid-wpvy4v7s> <a href="/teaching/" class="transition-colors pb-1 text-ink-muted hover:text-ink" data-astro-cid-wpvy4v7s>Teaching</a>   </li><li data-astro-cid-wpvy4v7s> <a href="/group/" class="transition-colors pb-1 text-ink-muted hover:text-ink" data-astro-cid-wpvy4v7s>Group</a>   </li><li class="has-submenu relative" data-submenu-parent data-astro-cid-wpvy4v7s> <a href="/writing/" class="transition-colors pb-1 text-ink-muted hover:text-ink" data-astro-cid-wpvy4v7s>Outreach</a>  <div class="submenu absolute left-0 top-full pt-5 z-30" data-astro-cid-wpvy4v7s> <ul class="min-w-[13.5rem] bg-bg border border-rule py-1.5 shadow-[0_8px_24px_-12px_rgb(0_0_0/0.18)]" data-astro-cid-wpvy4v7s> <li data-astro-cid-wpvy4v7s> <a href="/writing/#posts" class="block px-4 py-2 whitespace-nowrap text-ink-muted hover:text-ink hover:bg-accent-primary-soft transition-colors" data-astro-cid-wpvy4v7s>Blog</a> </li><li data-astro-cid-wpvy4v7s> <a href="/writing/#videos" class="block px-4 py-2 whitespace-nowrap text-ink-muted hover:text-ink hover:bg-accent-primary-soft transition-colors" data-astro-cid-wpvy4v7s>Videos</a> </li><li data-astro-cid-wpvy4v7s> <a href="/writing/#media" class="block px-4 py-2 whitespace-nowrap text-ink-muted hover:text-ink hover:bg-accent-primary-soft transition-colors" data-astro-cid-wpvy4v7s>In the media</a> </li><li data-astro-cid-wpvy4v7s> <a href="/writing/#talks" class="block px-4 py-2 whitespace-nowrap text-ink-muted hover:text-ink hover:bg-accent-primary-soft transition-colors" data-astro-cid-wpvy4v7s>Talks</a> </li><li data-astro-cid-wpvy4v7s> <a href="/writing/#news" class="block px-4 py-2 whitespace-nowrap text-ink-muted hover:text-ink hover:bg-accent-primary-soft transition-colors" data-astro-cid-wpvy4v7s>News</a> </li> </ul> </div> </li><li data-astro-cid-wpvy4v7s> <a href="/about/" class="transition-colors pb-1 text-ink-muted hover:text-ink" data-astro-cid-wpvy4v7s>About</a>   </li> <li class="hidden lg:block" data-astro-cid-wpvy4v7s> <a href="/cv.pdf" class="btn-editorial px-3 py-[0.4375rem] text-[0.78125rem]" data-astro-cid-wpvy4v7s>CV ↓</a> </li> </ul> <div class="flex items-center gap-2" data-astro-cid-wpvy4v7s> <!-- Language switcher. From md it sits beside the theme toggle,
+           stretched to the toggle's height (self-stretch: the hamburger,
+           the only taller item, is gone by then); below md it lives in the
+           mobile menu, where there is room to spell the language out. --><a href="/is/lab/percolation/" hreflang="is" lang="is" aria-label="Íslenska" title="Íslenska" class="hidden md:inline-flex self-stretch items-center px-2.5 font-mono text-[0.75rem] tracking-[0.04em] text-ink-muted hover:text-ink hover:bg-accent-primary-soft border border-rule transition-colors" data-astro-cid-wpvy4v7s>IS</a> <div class="relative" data-theme-switcher> <button type="button" id="theme-switcher-button" aria-haspopup="menu" aria-expanded="false" aria-label="Switch theme" class="flex items-center gap-2 px-2.5 py-1.5 font-mono text-[0.75rem] uppercase tracking-[0.04em] text-ink-muted hover:text-ink hover:bg-accent-primary-soft border border-rule transition-colors"> <span data-theme-dot class="w-3 h-3 rounded-full border border-rule shrink-0" style="background:#888" aria-hidden="true"></span> <span class="hidden sm:inline" data-theme-label>Light</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <polyline points="6 9 12 15 18 9"></polyline> </svg> </button> <div id="theme-switcher-menu" role="menu" aria-labelledby="theme-switcher-button" class="hidden absolute right-0 mt-2 w-64 max-h-[28rem] overflow-y-auto origin-top-right bg-bg-elev border border-rule shadow-lg z-30 p-1"> <button type="button" role="menuitemradio" data-theme-option="light" title="Light" class="w-full flex items-start gap-3 px-3 py-2 font-mono text-xs uppercase tracking-[0.04em] text-ink hover:bg-accent-primary-soft cursor-pointer transition-colors"> <span data-theme-swatch="light" class="w-4 h-4 mt-0.5 rounded-full border border-rule shrink-0" aria-hidden="true"></span> <span class="flex-1 text-left"> <span class="block">Light</span> </span> <svg data-theme-check="light" class="hidden w-3.5 h-3.5 mt-0.5 text-accent-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <polyline points="20 6 9 17 4 12"></polyline> </svg> </button><button type="button" role="menuitemradio" data-theme-option="dark" title="Dark" class="w-full flex items-start gap-3 px-3 py-2 font-mono text-xs uppercase tracking-[0.04em] text-ink hover:bg-accent-primary-soft cursor-pointer transition-colors"> <span data-theme-swatch="dark" class="w-4 h-4 mt-0.5 rounded-full border border-rule shrink-0" aria-hidden="true"></span> <span class="flex-1 text-left"> <span class="block">Dark</span> </span> <svg data-theme-check="dark" class="hidden w-3.5 h-3.5 mt-0.5 text-accent-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <polyline points="20 6 9 17 4 12"></polyline> </svg> </button> </div> </div> <script>(function(){const THEMES = [{"id":"light","label":"Light"},{"id":"dark","label":"Dark"}];
+
+  (() => {
+    const root = document.documentElement;
+    const wrap = document.querySelector('[data-theme-switcher]');
+    const btn = document.getElementById('theme-switcher-button');
+    const menu = document.getElementById('theme-switcher-menu');
+    if (!wrap || !btn || !menu) return;
+
+    const themeById = Object.fromEntries(THEMES.map((t) => [t.id, t]));
+    const valid = new Set(THEMES.map((t) => t.id));
+
+    /* Legacy theme names are migrated by BaseLayout's no-FOUC script
+       before this runs, so localStorage only ever holds a valid id here. */
+
+    /* Probe `--color-primary` for each theme by briefly setting data-theme on
+       an off-screen <div>. Runs once at mount; results cached into a map. */
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;left:-9999px;width:0;height:0;';
+    document.body.appendChild(probe);
+    const swatches = {};
+    for (const t of THEMES) {
+      probe.dataset.theme = t.id;
+      const v = getComputedStyle(probe).getPropertyValue('--color-primary').trim();
+      swatches[t.id] = v || '#888';
+    }
+    probe.remove();
+
+    /* Paint every swatch dot in the menu now that we have the values. */
+    document.querySelectorAll('[data-theme-swatch]').forEach((el) => {
+      const id = el.dataset.themeSwatch;
+      if (swatches[id]) el.style.background = swatches[id];
+    });
+
+    const current = () => {
+      const t = root.dataset.theme || 'light';
+      return valid.has(t) ? t : 'light';
+    };
+
+    const apply = (id) => {
+      if (!valid.has(id)) return;
+      root.dataset.theme = id;
+      localStorage.setItem('theme', id);
+      paintButton(id);
+      paintMenu(id);
+    };
+
+    const paintButton = (id) => {
+      const t = themeById[id];
+      const dot = wrap.querySelector('[data-theme-dot]');
+      const label = wrap.querySelector('[data-theme-label]');
+      if (dot && swatches[id]) dot.style.background = swatches[id];
+      if (label) label.textContent = t.label;
+    };
+
+    const paintMenu = (id) => {
+      menu.querySelectorAll('[data-theme-check]').forEach((el) => {
+        el.classList.toggle('hidden', el.dataset.themeCheck !== id);
+      });
+    };
+
+    const open = () => {
+      menu.classList.remove('hidden');
+      btn.setAttribute('aria-expanded', 'true');
+      /* Scroll the active option into view inside the menu. */
+      const active = menu.querySelector(`[data-theme-option="${current()}"]`);
+      if (active) active.scrollIntoView({ block: 'nearest' });
+    };
+    const close = () => {
+      menu.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+    };
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      menu.classList.contains('hidden') ? open() : close();
+    });
+
+    menu.querySelectorAll('[data-theme-option]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        apply(el.dataset.themeOption);
+        close();
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    paintButton(current());
+    paintMenu(current());
+  })();
+})();</script> <button type="button" id="mobile-menu-button" aria-expanded="false" aria-controls="mobile-menu-panel" aria-label="Open navigation menu" data-label-open="Open navigation menu" data-label-close="Close navigation menu" class="md:hidden inline-flex items-center justify-center w-9 h-9 border border-rule text-ink-muted hover:text-ink hover:bg-accent-primary-soft transition-colors" data-astro-cid-wpvy4v7s> <svg data-menu-icon="open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s> <line x1="4" y1="7" x2="20" y2="7" data-astro-cid-wpvy4v7s></line> <line x1="4" y1="12" x2="20" y2="12" data-astro-cid-wpvy4v7s></line> <line x1="4" y1="17" x2="20" y2="17" data-astro-cid-wpvy4v7s></line> </svg> <svg data-menu-icon="close" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wpvy4v7s> <line x1="6" y1="6" x2="18" y2="18" data-astro-cid-wpvy4v7s></line> <line x1="18" y1="6" x2="6" y2="18" data-astro-cid-wpvy4v7s></line> </svg> </button> </div> </nav> <div id="mobile-menu-panel" class="md:hidden grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none" style="grid-template-rows: 0fr" data-astro-cid-wpvy4v7s> <div class="min-h-0 overflow-hidden" data-astro-cid-wpvy4v7s> <ul class="border-t border-rule px-3 py-2 flex flex-col gap-0.5" data-astro-cid-wpvy4v7s> <li data-astro-cid-wpvy4v7s> <a href="/research/" class="relative flex items-center min-h-11 px-4 font-mono text-[0.8125rem] uppercase tracking-[0.06em] transition-colors text-ink hover:text-ink hover:bg-accent-primary-soft" data-astro-cid-wpvy4v7s>  Research </a>   </li><li data-astro-cid-wpvy4v7s> <a href="/publications/" class="relative flex items-center min-h-11 px-4 font-mono text-[0.8125rem] uppercase tracking-[0.06em] transition-colors text-ink hover:text-ink hover:bg-accent-primary-soft" data-astro-cid-wpvy4v7s>  Publications </a>   </li><li data-astro-cid-wpvy4v7s> <a href="/teaching/" class="relative flex items-center min-h-11 px-4 font-mono text-[0.8125rem] uppercase tracking-[0.06em] transition-colors text-ink hover:text-ink hover:bg-accent-primary-soft" data-astro-cid-wpvy4v7s>  Teaching </a>   </li><li data-astro-cid-wpvy4v7s> <a href="/group/" class="relative flex items-center min-h-11 px-4 font-mono text-[0.8125rem] uppercase tracking-[0.06em] transition-colors text-ink hover:text-ink hover:bg-accent-primary-soft" data-astro-cid-wpvy4v7s>  Group </a>   </li><li data-astro-cid-wpvy4v7s> <a href="/writing/" class="relative flex items-center min-h-11 px-4 font-mono text-[0.8125rem] uppercase tracking-[0.06em] transition-colors text-ink hover:text-ink hover:bg-accent-primary-soft" data-astro-cid-wpvy4v7s>  Outreach </a>  <ul class="mb-1" data-astro-cid-wpvy4v7s> <li data-astro-cid-wpvy4v7s> <a href="/writing/#posts" class="flex items-center min-h-10 pl-9 pr-4 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-ink-muted hover:text-ink hover:bg-accent-primary-soft transition-colors" data-astro-cid-wpvy4v7s>Blog</a> </li><li data-astro-cid-wpvy4v7s> <a href="/writing/#videos" class="flex items-center min-h-10 pl-9 pr-4 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-ink-muted hover:text-ink hover:bg-accent-primary-soft transition-colors" data-astro-cid-wpvy4v7s>Videos</a> </li><li data-astro-cid-wpvy4v7s> <a href="/writing/#media" class="flex items-center min-h-10 pl-9 pr-4 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-ink-muted hover:text-ink hover:bg-accent-primary-soft transition-colors" data-astro-cid-wpvy4v7s>In the media</a> </li><li data-astro-cid-wpvy4v7s> <a href="/writing/#talks" class="flex items-center min-h-10 pl-9 pr-4 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-ink-muted hover:text-ink hover:bg-accent-primary-soft transition-colors" data-astro-cid-wpvy4v7s>Talks</a> </li><li data-astro-cid-wpvy4v7s> <a href="/writing/#news" class="flex items-center min-h-10 pl-9 pr-4 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-ink-muted hover:text-ink hover:bg-accent-primary-soft transition-colors" data-astro-cid-wpvy4v7s>News</a> </li> </ul> </li><li data-astro-cid-wpvy4v7s> <a href="/about/" class="relative flex items-center min-h-11 px-4 font-mono text-[0.8125rem] uppercase tracking-[0.06em] transition-colors text-ink hover:text-ink hover:bg-accent-primary-soft" data-astro-cid-wpvy4v7s>  About </a>   </li> <li data-astro-cid-wpvy4v7s> <a href="/cv.pdf" class="relative flex items-center min-h-11 px-4 font-mono text-[0.8125rem] uppercase tracking-[0.06em] text-ink hover:bg-accent-primary-soft transition-colors" data-astro-cid-wpvy4v7s>CV ↓</a> </li> <li class="border-t border-rule-soft mt-1 pt-1" data-astro-cid-wpvy4v7s> <a href="/is/lab/percolation/" hreflang="is" lang="is" class="relative flex items-center gap-3 min-h-11 px-4 font-mono text-[0.8125rem] tracking-[0.06em] text-ink-muted hover:text-ink hover:bg-accent-primary-soft transition-colors" data-astro-cid-wpvy4v7s><span class="text-ink-faint" aria-hidden="true" data-astro-cid-wpvy4v7s>IS</span>Íslenska</a> </li> </ul> </div> </div> </header> <script>
+  (() => {
+    const btn = document.getElementById('mobile-menu-button');
+    const panel = document.getElementById('mobile-menu-panel');
+    if (!btn || !panel) return;
+
+    const iconOpen = btn.querySelector('[data-menu-icon="open"]');
+    const iconClose = btn.querySelector('[data-menu-icon="close"]');
+
+    const setOpen = (state) => {
+      btn.setAttribute('aria-expanded', state ? 'true' : 'false');
+      btn.setAttribute('aria-label', state ? btn.dataset.labelClose : btn.dataset.labelOpen);
+      panel.style.gridTemplateRows = state ? '1fr' : '0fr';
+      iconOpen?.classList.toggle('hidden', state);
+      iconClose?.classList.toggle('hidden', !state);
+    };
+
+    const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(!isOpen());
+    });
+
+    /* Close after tapping a link so the destination page lands clean. */
+    panel.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => setOpen(false));
+    });
+
+    /* Escape closes and returns focus to the trigger. */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+
+    /* Click outside the panel + button closes. */
+    document.addEventListener('click', (e) => {
+      if (!isOpen()) return;
+      if (panel.contains(e.target) || btn.contains(e.target)) return;
+      setOpen(false);
+    });
+
+    /* If the viewport grows past md the desktop nav takes over — collapse. */
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onChange = (e) => { if (e.matches) setOpen(false); };
+    mq.addEventListener('change', onChange);
+
+    /* Desktop submenu: Escape hides it and returns focus to its parent
+       link; it comes back once the pointer leaves or focus moves into it
+       again. Visibility itself is CSS (see <style> below). */
+    document.querySelectorAll('[data-submenu-parent]').forEach((li) => {
+      const parent = li.querySelector(':scope > a');
+      li.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        li.setAttribute('data-dismissed', '');
+        parent?.focus();
+      });
+      li.querySelectorAll('.submenu a').forEach((a) => {
+        a.addEventListener('focus', () => li.removeAttribute('data-dismissed'));
+      });
+      li.addEventListener('pointerleave', () => li.removeAttribute('data-dismissed'));
+      li.addEventListener('focusout', (e) => {
+        if (!li.contains(e.relatedTarget)) li.removeAttribute('data-dismissed');
+      });
+    });
+  })();
+</script> <main id="main"> <article data-sim="percolation" class="mx-auto max-w-page px-6 pb-12" data-astro-cid-nstirem7> <header class="pt-10 md:pt-14 max-w-[65ch]" data-astro-cid-nstirem7> <p class="meta" data-astro-cid-nstirem7><a href="/lab/#simulations" class="link-plain hover:text-ink" data-astro-cid-nstirem7>← Lab</a></p> <h1 class="mt-4 text-display-sm font-light text-ink break-words" data-astro-cid-nstirem7>Synchronous bootstrap percolation</h1> <div class="mt-4 prose-body text-ink-muted" data-astro-cid-nstirem7><p>A few cells in a random network switch on. Does it stop there, or does everything follow?</p></div> </header> <div class="sim-grid mt-8" data-astro-cid-nstirem7> <div class="min-w-0" data-astro-cid-nstirem7> <div class="sim-panel"><canvas data-net role="img" aria-label="The network. Click a cell to make it active." style="height:clamp(22rem,62vh,36rem);touch-action:manipulation"></canvas></div> <p class="sim-key mt-3" aria-hidden="true"> <span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--color-ink-faint)" stroke-width="1.3"></circle></svg>excitatory</span> <span><svg width="14" height="14"><rect x="2" y="2" width="10" height="10" fill="none" stroke="var(--color-ink-faint)" stroke-width="1.3"></rect></svg>inhibitory</span> <span><svg width="30" height="14"><circle cx="7" cy="7" r="5.5" fill="var(--color-accent-primary)"></circle><rect x="18" y="2" width="10" height="10" fill="var(--color-info)"></rect></svg>active</span> <span><svg width="16" height="16"><path d="M8 1.5a6.5 6.5 0 0 1 0 13" fill="none" stroke="var(--color-accent-primary)" stroke-width="2"></path></svg>signals received so far</span> </p> </div> <aside aria-label="Controls" class="min-w-0" data-astro-cid-nstirem7><div data-ui data-decimal="." data-strings="{&quot;ready&quot;:&quot;{k} of {n} cells start active. Press Run, or go one round at a time.&quot;,&quot;none&quot;:&quot;No cell started active. Click one or two in the picture, or press New start.&quot;,&quot;going&quot;:&quot;Round {r}: {k} of {n} cells are active.&quot;,&quot;done&quot;:&quot;It stopped after {r} rounds with {k} of {n} cells active ({p}%).&quot;,&quot;stuck&quot;:&quot;Nothing more happened: {k} of {n} cells are active ({p}%).&quot;,&quot;run&quot;:&quot;Run&quot;,&quot;pause&quot;:&quot;Pause&quot;,&quot;x&quot;:&quot;chance of starting active&quot;}"> <p data-status role="status" class="sim-status"></p> <div class="sim-buttons mt-4"> <button type="button" data-run class="btn-editorial btn-editorial--solid">Run</button> <button type="button" data-next class="btn-editorial">Next round</button> <button type="button" data-start class="btn-editorial">New start</button> <button type="button" data-graph class="btn-editorial">New network</button> </div> <div class="mt-6 grid gap-3"> <label class="sim-slider" data-astro-cid-ltxssqrk> <span class="flex items-baseline justify-between gap-3 font-mono text-xs leading-[1.4] text-ink-muted" data-astro-cid-ltxssqrk> <span data-astro-cid-ltxssqrk>Chance of starting active</span> <span class="text-ink whitespace-nowrap" data-astro-cid-ltxssqrk><output data-astro-cid-ltxssqrk>0.08</output></span> </span> <input type="range" data-p="start" min="0" max="0.5" step="0.01" value="0.08" data-astro-cid-ltxssqrk> </label> <label class="sim-slider" data-astro-cid-ltxssqrk> <span class="flex items-baseline justify-between gap-3 font-mono text-xs leading-[1.4] text-ink-muted" data-astro-cid-ltxssqrk> <span data-astro-cid-ltxssqrk>Signals needed to switch on</span> <span class="text-ink whitespace-nowrap" data-astro-cid-ltxssqrk><output data-astro-cid-ltxssqrk>2</output></span> </span> <input type="range" data-p="threshold" min="1" max="5" step="1" value="2" data-astro-cid-ltxssqrk> </label> <label class="sim-slider" data-astro-cid-ltxssqrk> <span class="flex items-baseline justify-between gap-3 font-mono text-xs leading-[1.4] text-ink-muted" data-astro-cid-ltxssqrk> <span data-astro-cid-ltxssqrk>Excitatory neighbours, on average</span> <span class="text-ink whitespace-nowrap" data-astro-cid-ltxssqrk><output data-astro-cid-ltxssqrk>6</output></span> </span> <input type="range" data-p="degree" min="1" max="15" step="1" value="6" data-astro-cid-ltxssqrk> </label> <label class="sim-slider" data-astro-cid-ltxssqrk> <span class="flex items-baseline justify-between gap-3 font-mono text-xs leading-[1.4] text-ink-muted" data-astro-cid-ltxssqrk> <span data-astro-cid-ltxssqrk>Excitatory cells</span> <span class="text-ink whitespace-nowrap" data-astro-cid-ltxssqrk><output data-astro-cid-ltxssqrk>60</output></span> </span> <input type="range" data-p="plus" min="10" max="90" step="5" value="60" data-astro-cid-ltxssqrk> </label> <label class="sim-slider" data-astro-cid-ltxssqrk> <span class="flex items-baseline justify-between gap-3 font-mono text-xs leading-[1.4] text-ink-muted" data-astro-cid-ltxssqrk> <span data-astro-cid-ltxssqrk>Inhibitory cells</span> <span class="text-ink whitespace-nowrap" data-astro-cid-ltxssqrk><output data-astro-cid-ltxssqrk>15</output></span> </span> <input type="range" data-p="minus" min="0" max="60" step="5" value="15" data-astro-cid-ltxssqrk> </label> </div> </div></aside> </div> <noscript><p class="mt-6 prose-body" data-astro-cid-nstirem7>The simulation needs JavaScript.</p></noscript> <div class="mt-14 grid gap-x-16 gap-y-12 lg:grid-cols-2" data-astro-cid-nstirem7> <section data-astro-cid-nstirem7> <div class="flex items-baseline justify-between gap-4 pb-3 border-b border-rule"> <div class="flex items-baseline gap-3">  <h2 class="font-display text-[0.9375rem] font-normal uppercase tracking-[0.16em] text-ink">How it works</h2> </div>  </div> <div class="mt-4 prose-body space-y-4" data-astro-cid-nstirem7> <p>Each circle is an excitatory cell and each square an inhibitory one. In every round, the cells that have just switched on send a signal to all their neighbours. An excitatory signal counts plus one and an inhibitory signal minus one. When the sum reaches the threshold the cell switches on, and it stays on.</p> <p>The chart below runs the same settings on hundreds of random networks. Each dot is one network and the line is the average. Just below a certain point almost everything dies out, and just above it almost everything switches on. That is why the dots lie either at the bottom or at the top and rarely in between.</p> <figure> <figcaption class="meta" style="text-align:left;border:0;padding:0;margin:0 0 .5rem;max-width:none;font-style:normal">How it usually ends: active at the end</figcaption> <canvas data-curve role="img" aria-label="Chart of the share of cells active at the end against the chance of starting active, for many random networks with these settings." style="height:17rem;display:block;width:100%"></canvas> </figure> </div> </section> <section data-astro-cid-nstirem7> <div class="flex items-baseline justify-between gap-4 pb-3 border-b border-rule"> <div class="flex items-baseline gap-3">  <h2 class="font-display text-[0.9375rem] font-normal uppercase tracking-[0.16em] text-ink">Try this</h2> </div>  </div> <div class="sim-try mt-4 prose-body" data-astro-cid-nstirem7><ol> <li><div>Press New start and Run a few times without changing anything. The same settings sometimes end in almost nothing and sometimes in almost everything.</div></li> <li><div>Raise the threshold from 2 to 3. Now it takes many more active cells at the start.</div></li> <li><div>Raise the number of inhibitory cells to 60. The divide gets blurry, and part of the network never switches on.</div></li> <li><div>Set the chance of starting active to 0 and pick the cells yourself by clicking them. How few can you get away with and still switch on the whole network?</div></li> </ol> <p class="mt-6">I wrote about this model in 2016, first <a href="/2016/03/27/bootstrap-percolation/">without inhibition</a> and then <a href="/2016/04/25/percolation-with-inhibition/">with it</a>.</p></div> </section> </div> <nav aria-label="More simulations" class="mt-16 border-t border-rule pt-5" data-astro-cid-nstirem7> <p class="meta" data-astro-cid-nstirem7>More simulations</p> <ul class="mt-3 flex flex-col gap-3 sm:flex-row sm:gap-10" data-astro-cid-nstirem7> <li data-astro-cid-nstirem7><a href="/lab/homeostasis/" class="link-plain font-display text-[1.1875rem] text-ink" data-astro-cid-nstirem7>Local homeostatic plasticity <span class="meta" aria-hidden="true" data-astro-cid-nstirem7>→</span></a></li><li data-astro-cid-nstirem7><a href="/lab/neuron/" class="link-plain font-display text-[1.1875rem] text-ink" data-astro-cid-nstirem7>Izhikevich neuron with NMDA <span class="meta" aria-hidden="true" data-astro-cid-nstirem7>→</span></a></li> </ul> </nav> </article> </main> <!-- The footer sits on the warmer paper tone (base-200), which in this
+     palette is a shade *darker* than the page — the design's #f1ede4. --><footer class="border-t border-rule mt-24 bg-bg-elev"> <div class="max-w-page mx-auto px-6 py-10 md:px-10 md:py-12 grid gap-8 md:gap-12 sm:grid-cols-2 lg:grid-cols-3"> <div class="max-w-xs"> <p class="font-display text-[1.1875rem] text-ink">
+Hafsteinn Einarsson
+</p> <p class="mt-3 font-prose text-[1rem] leading-[1.55] text-ink-muted max-w-[34ch]"> Machine learning research at the University of Iceland: language, vision, clinical AI, and human genetics. </p> <p class="meta mt-6">© 2026 Hafsteinn Einarsson</p> </div> <nav aria-label="Site sections"> <p class="eyebrow text-ink-faint">Explore</p> <ul class="mt-3.5 flex flex-col gap-2.5 font-mono text-[0.78125rem]"> <li><a href="/research/" class="text-ink-muted hover:text-ink">Research</a></li><li><a href="/publications/" class="text-ink-muted hover:text-ink">Publications</a></li><li><a href="/teaching/" class="text-ink-muted hover:text-ink">Teaching</a></li><li><a href="/group/" class="text-ink-muted hover:text-ink">Group</a></li><li><a href="/writing/" class="text-ink-muted hover:text-ink">Outreach</a></li><li><a href="/lab/" class="text-ink-muted hover:text-ink">Lab</a></li><li><a href="/network/" class="text-ink-muted hover:text-ink">Inside the network</a></li><li><a href="/about/" class="text-ink-muted hover:text-ink">About</a></li> </ul> </nav> <nav aria-label="Profiles elsewhere"> <p class="eyebrow text-ink-faint">Elsewhere</p> <ul class="mt-3.5 flex flex-col gap-2.5 font-mono text-[0.78125rem]"> <li><a href="https://scholar.google.com/citations?user=QH69Qk8AAAAJ&amp;hl=en" class="text-ink-muted hover:text-ink">Google Scholar</a></li><li><a href="https://orcid.org/0000-0001-5072-3678" class="text-ink-muted hover:text-ink">ORCID</a></li><li><a href="https://github.com/Haffi112" class="text-ink-muted hover:text-ink">GitHub</a></li><li><a href="https://www.linkedin.com/in/hafsteinn-einarsson-619a3711" class="text-ink-muted hover:text-ink">LinkedIn</a></li><li><a href="https://twitter.com/hafsteinn" class="text-ink-muted hover:text-ink">X</a></li><li><a href="https://www.youtube.com/@hafsteinneinarsson5462" class="text-ink-muted hover:text-ink">YouTube</a></li><li><a href="https://www.tiktok.com/@hafsteinneinarsso" class="text-ink-muted hover:text-ink">TikTok</a></li><li><a href="/atom.xml" class="text-ink-muted hover:text-ink">RSS</a></li> </ul> </nav> </div> <div class="border-t border-rule"> <div class="max-w-page mx-auto px-6 md:px-10 py-4 flex justify-end"> <a href="/cv.pdf" class="meta hover:text-ink">Download CV ↓</a> </div> </div> </footer> <script>
+      // Scroll reveals: fade/rise elements marked data-reveal as they
+      // enter the viewport. CSS (gated on html.js) hides them initially;
+      // reduced-motion users get everything visible via the media query.
+      (() => {
+        const els = document.querySelectorAll('[data-reveal]');
+        if (!els.length || !('IntersectionObserver' in window)) {
+          els.forEach((el) => el.classList.add('is-revealed'));
+          return;
+        }
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-revealed');
+              io.unobserve(e.target);
+            }
+          }
+        }, { rootMargin: '0px 0px -8% 0px' });
+        els.forEach((el) => io.observe(el));
+      })();
+    </script></body> </html><script type="module" src="/_astro/PercolationPage.astro_astro_type_script_index_0_lang.y_ggkzXI.js"></script>
